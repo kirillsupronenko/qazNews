@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ post.title }}</h2>
+<p><b>{{ post.category.name }}</b> | {{ post.created_at }}</p>
+
+<img src="{{ post.image.url }}" width="400">
+
+<p>{{ post.content }}</p>
+
+<hr>
+
+<h3>Related Posts</h3>
+
+{% for rp in related_posts %}
+    <div>
+        <a href="{% url 'read_news' rp.id %}">
+            {{ rp.title }}
+        </a>
+    </div>
+{% endfor %}
+
+{% endblock %}

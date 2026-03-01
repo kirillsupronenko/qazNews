@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="content-layout">
+
+    <div class="left-content">
+
+        <h2>Search results "{{ query }}"</h2>
+
+        {% if posts %}
+
+            {% for post in posts %}
+            <div class="news-card">
+                <img src="{{ post.image.url }}">
+                <div class="news-info">
+                    <h4>
+                        <a href="{% url 'read_news' post.id %}">
+                            {{ post.title }}
+                        </a>
+                    </h4>
+                    <p>{{ post.content|truncatewords:15 }}</p>
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="alert">
+                No data found for your search request.
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="right-sidebar">
+        <h3>Advertising</h3>
+
+        {% for ad in ads %}
+        <div class="ad-card">
+            <img src="{{ ad.image.url }}">
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

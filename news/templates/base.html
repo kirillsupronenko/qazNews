@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>QAZNEWS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-top">
+
+            <div class="logo">
+                <a href="{% url 'index' %}">
+                    <span class="logo-blue">QAZ</span><span class="logo-gray">NEWS</span>
+                </a>
+            </div>
+
+            <div class="header-right">
+
+                <!-- ТЕЛЕФОН -->
+                <span class="phone">
+                    <img src="{% static 'images/phone.svg' %}" alt="phone">
+                    +7 777 123 45 67
+                </span>
+
+                <!-- ПОИСК -->
+                <a href="{% url 'search' %}" class="search-link">
+                    <img src="{% static 'images/search.svg' %}" alt="search">
+                    Search
+                </a>
+
+            </div>
+        </div>
+
+        <!-- НАВИГАЦИЯ -->
+        <div class="container nav-container">
+            <nav class="nav">
+                <a href="{% url 'all_news' %}">All news</a>
+
+                {% for cat in categories %}
+                    <a href="{% url 'news_by_category' cat.id %}">
+                        {{ cat.name }}
+                    </a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span class="logo-blue">QAZ</span><span class="logo-gray">NEWS</span>
+            </div>
+            <p>© 2026 QazNews. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Search news</h2>
+
+<form method="GET" action="{% url 'search_results' %}" style="margin-top:20px; width:60%;">
+    <input type="text" name="q" placeholder="Enter title or description"
+           style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
+    
+    <button type="submit"
+            style="margin-top:15px; padding:10px 20px; background:#2f6df6; color:white; border:none; border-radius:8px;">
+        Search
+    </button>
+</form>
+
+{% endblock %}
